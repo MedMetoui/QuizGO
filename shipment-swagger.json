@@ -1,0 +1,159 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "MyShip Shipment API",
+    "version": "1.0.0"
+  },
+  "host": "myship.poste.tn",
+  "basePath": "/brp-v4/api/ipost",
+  "schemes": ["https"],
+  "consumes": ["application/json"],
+  "produces": ["application/json"],
+  "securityDefinitions": {
+    "AuthorizationApiKey": {
+      "type": "apiKey",
+      "name": "Authorization",
+      "in": "header"
+    }
+  },
+  "security": [
+    {
+      "AuthorizationApiKey": []
+    }
+  ],
+  "paths": {
+    "/shipment": {
+      "post": {
+        "operationId": "CreateShipment",
+        "summary": "Create a shipment",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/ShipmentRequest"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "schema": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "201": {
+            "description": "Created",
+            "schema": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "ShipmentRequest": {
+      "type": "object",
+      "properties": {
+        "adressDeliveryShipment": {
+          "$ref": "#/definitions/Address"
+        },
+        "assuranceAmount": {
+          "type": "number",
+          "format": "double"
+        },
+        "cashDeliveryAmount": {
+          "type": "number",
+          "format": "float"
+        },
+        "cashOnDelivery": {
+          "type": "boolean"
+        },
+        "codeService": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "destDepartment": {
+          "type": "string"
+        },
+        "hasInsurance": {
+          "type": "boolean"
+        },
+        "numberPiece": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "packageType": {
+          "type": "string"
+        },
+        "pieces": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Piece"
+          }
+        },
+        "returnDocOption": {
+          "type": "boolean"
+        },
+        "returnOption": {
+          "type": "boolean"
+        },
+        "returnRecipt": {
+          "type": "boolean"
+        },
+        "shipmentInterSite": {
+          "type": "boolean"
+        },
+        "shipperOrderNumber": {
+          "type": "string"
+        },
+        "smsNotification": {
+          "type": "boolean"
+        },
+        "smsTelNumber": {
+          "type": "string"
+        }
+      }
+    },
+    "Address": {
+      "type": "object",
+      "properties": {
+        "addressLine1": {"type": "string"},
+        "addressLine2": {"type": "string"},
+        "city": {"type": "string"},
+        "companyName": {"type": "string"},
+        "countryCode": {"type": "string"},
+        "countryName": {"type": "string"},
+        "email": {"type": "string"},
+        "faxNumber": {"type": "string"},
+        "personName": {"type": "string"},
+        "phoneExtension": {"type": "string"},
+        "phoneNumber": {"type": "string"},
+        "postalCode": {"type": "string"},
+        "state": {"type": "string"},
+        "telex": {"type": "string"}
+      }
+    },
+    "Piece": {
+      "type": "object",
+      "properties": {
+        "depthEst": {"type": "number", "format": "float"},
+        "heightEst": {"type": "number", "format": "float"},
+        "weightEst": {"type": "number", "format": "float"},
+        "widthEst": {"type": "number", "format": "float"}
+      }
+    }
+  }
+}
