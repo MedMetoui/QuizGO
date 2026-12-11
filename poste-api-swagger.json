@@ -1,159 +1,72 @@
 
-
 {
-
   "swagger": "2.0",
-
   "info": {
-
     "title": "Tunisian Post API",
-
     "description": "Integration with Tunisian Post",
-
     "version": "1.0.0"
-
   },
-
   "host": "myship.poste.tn",
-
   "basePath": "/brp-v4/api/ipost",
-
   "schemes": ["https"],
-
   "consumes": ["application/json"],
-
   "produces": ["application/json"],
-
   "paths": {
-
-   "/track": {
-
-  "get": {
-
-    "operationId": "TrackShipment",
-
-    "summary": "Track a shipment",
-
-    "parameters": [
-
-      {
-
-        "name": "num",
-
-        "in": "query",
-
-        "required": true,
-
-        "type": "string"
-
-      }
-
-    ],
-
-    "responses": {
-
-      "200": {
-
-        "description": "Tracking information",
-
-        "schema": {
-
-          "type": "object",
-
-          "properties": {
-
-            "ShipmentID": {
-
-              "type": "string"
-
-            },
-
-            "PieceID": {
-
-              "type": "string"
-
-            },
-
-            "Events": {
-
-              "type": "array",
-
-              "items": {
-
-                "type": "object",
-
-                "properties": {
-
-                  "signataire": {
-
-                    "type": "string",
-
-                    "x-nullable": true
-
-                  },
-
-                  "mesure": {
-
-                    "type": "string",
-
-                    "x-nullable": true
-
-                  },
-
-                  "raison": {
-
-                    "type": "string",
-
-                    "x-nullable": true
-
-                  },
-
-                  "evt_date": {
-
-                    "type": "string",
-
-                    "format": "date-time"
-
-                  },
-
-                  "office": {
-
-                    "type": "string",
-
-                    "x-nullable": true
-
-                  },
-
-                  "object_id": {
-
-                    "type": "integer",
-
-                    "format": "int32"
-
-                  },
-
-                  "evt_info": {
-
-                    "type": "string"
-
-                  }
-
-                }
-
-              }
-
-            }
-
+    "/track": {
+      "get": {
+        "operationId": "TrackShipment",
+        "summary": "Track a shipment",
+        "parameters": [
+          {
+            "name": "num",
+            "in": "query",
+            "required": true,
+            "type": "string"
           }
-
+        ],
+        "responses": {
+          "200": {
+            "description": "Tracking information",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "ShipmentID": {"type": "string"},
+                "PieceID": {"type": "string"},
+                "Events": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "signataire": {"type": "string"},
+                      "mesure": {"type": "string"},
+                      "raison": {"type": "string"},
+                      "evt_date": {
+                        "type": "string",
+                        "format": "date-time"
+                      },
+                      "office": {"type": "string"},
+                      "object_id": {
+                        "type": "integer",
+                        "format": "int32"
+                      },
+                      "evt_info": {"type": "string"}
+                    }
+                  }
+                }
+              }
+            }
+          }
         }
-
       }
-
-    }
-
-  }
-
-},
-
-   
+    },
+    "/bordereauPiece/{pieceId}": {
+      "get": {
+        "operationId": "GetBordereau",
+        "summary": "Get a shipment bordereau PDF",
+        "produces": ["application/pdf"],
+        "parameters": [
+          {
+            "name": "pieceId",
+            "in": "path",
+            "required": true,
+         
