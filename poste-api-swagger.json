@@ -77,7 +77,6 @@
       }
     }
   }
-}
     },
     "/bordereauPiece/{pieceId}": {
       "get": {
