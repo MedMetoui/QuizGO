@@ -1,3 +1,5 @@
+
+
 {
 
   "swagger": "2.0",
@@ -16,11 +18,23 @@
 
   "basePath": "/brp-v4/api/ipost",
 
-  "schemes": ["https"],
+  "schemes": [
 
-  "consumes": ["application/json"],
+    "https"
 
-  "produces": ["application/json"],
+  ],
+
+  "consumes": [
+
+    "application/json"
+
+  ],
+
+  "produces": [
+
+    "application/json"
+
+  ],
 
   "paths": {
 
@@ -56,57 +70,7 @@
 
             "schema": {
 
-              "type": "object",
-
-              "properties": {
-
-                "ShipmentID": {"type": "string"},
-
-                "PieceID": {"type": "string"},
-
-                "Events": {
-
-                  "type": "array",
-
-                  "items": {
-
-                    "type": "object",
-
-                    "properties": {
-
-                      "signataire": {"type": "string"},
-
-                      "mesure": {"type": "string"},
-
-                      "raison": {"type": "string"},
-
-                      "evt_date": {
-
-                        "type": "string",
-
-                        "format": "date-time"
-
-                      },
-
-                      "office": {"type": "string"},
-
-                      "object_id": {
-
-                        "type": "integer",
-
-                        "format": "int32"
-
-                      },
-
-                      "evt_info": {"type": "string"}
-
-                    }
-
-                  }
-
-                }
-
-              }
+              "$ref": "#/definitions/TrackShipmentResponse"
 
             }
 
@@ -117,15 +81,20 @@
       }
 
     },
+
     "/bordereauPiece/{pieceId}": {
 
       "get": {
 
         "operationId": "GetBordereau",
 
-        "summary": "Get a shipment bordereau PDF",
+        "summary": "Get shipment bordereau PDF",
 
-        "produces": ["application/pdf"],
+        "produces": [
+
+          "application/pdf"
+
+        ],
 
         "parameters": [
 
@@ -147,7 +116,7 @@
 
           "200": {
 
-            "description": "Bordereau PDF document",
+            "description": "PDF document",
 
             "schema": {
 
@@ -162,6 +131,7 @@
       }
 
     },
+
     "/shipment": {
 
       "post": {
@@ -170,9 +140,11 @@
 
         "summary": "Create a shipment",
 
-        "consumes": ["application/json"],
+        "consumes": [
 
-        "produces": ["application/json"],
+          "application/json"
+
+        ],
 
         "parameters": [
 
@@ -186,217 +158,33 @@
 
             "schema": {
 
-              "type": "object",
-
-              "properties": {
-
-                "adressDeliveryShipment": {
-
-                  "type": "object",
-
-                  "properties": {
-
-                    "addressLine1": {"type": "string"},
-
-                    "companyName": {"type": "string"},
-
-                    "city": {"type": "string"},
-
-                    "state": {"type": "string"},
-
-                    "postalCode": {"type": "string"},
-
-                    "countryCode": {"type": "string"},
-
-                    "countryName": {"type": "string"},
-
-                    "personName": {"type": "string"},
-
-                    "phoneNumber": {"type": "string"},
-
-                    "departement": {"type": "string"}
-
-                  }
-
-                },
-                "adressShipperShipment": {
-
-                  "type": "object",
-
-                  "properties": {
-
-                    "email": {"type": "string"},
-
-                    "faxNumber": {"type": "string"},
-
-                    "personName": {"type": "string"},
-
-                    "phoneNumber": {"type": "string"},
-
-                    "departement": {"type": "string"},
-
-                    "gsmNumber": {"type": "integer"}
-
-                  }
-
-                },
-
-                "assuranceAmount": {"type": "number"},
-
-                "cashDeliveryAmount": {
-
-                  "type": "number",
-
-                  "x-nullable": true
-
-                },
-
-                "cashOnDelivery": {"type": "boolean"},
-
-                "hasInsurance": {"type": "boolean"},
-
-                "codeService": {"type": "string"},
-
-                "description": {"type": "string"},
-
-                "destDepartment": {"type": "string"},
-
-                "dutyDeclaration": {
-
-                  "type": "object",
-
-                  "properties": {
-
-                    "comments": {"type": "string"},
-
-                    "currency": {"type": "string"},
-
-                    "dutyDeclarationAnnexed": {
-
-                      "type": "array",
-
-                      "items": {
-
-                        "type": "object",
-
-                        "properties": {
-
-                          "idDocument": {"type": "string"},
-
-                          "nameDocument": {"type": "string"},
-
-                          "referenceDocCode": {"type": "string"}
-
-                        }
-
-                      }
-
-                    },
-                    "dutyDeclarationLineDutyDeclarations": {
-
-                      "type": "array",
-
-                      "items": {
-
-                        "type": "object",
-
-                        "properties": {
-
-                          "codeHS": {"type": "string"},
-
-                          "description": {"type": "string"},
-
-                          "descriptionHS": {"type": "string"},
-
-                          "netWeight": {"type": "number"},
-
-                          "originCountry": {"type": "string"},
-
-                          "quantity": {"type": "number"}
-
-                        }
-
-                      }
-
-                    },
-
-                    "handlingCode": {"type": "string"},
-
-                    "incoterms": {"type": "string"},
-
-                    "invoiceType": {"type": "string"},
-
-                    "natureCode": {"type": "string"},
-
-                    "numberInvoice": {"type": "string"},
-
-                    "operatingRegime": {"type": "string"},
-
-                    "paymentsTerms": {"type": "string"},
-
-                    "refBancaire": {"type": "string"}
-
-                  }
-
-                },
-                "numberPiece": {"type": "integer"},
-
-                "packageType": {"type": "string"},
-
-                "pieces": {
-
-                  "type": "array",
-
-                  "items": {
-
-                    "type": "object",
-
-                    "properties": {
-
-                      "depthEst": {"type": "number"},
-
-                      "heightEst": {"type": "number"},
-
-                      "weightEst": {"type": "number"},
-
-                      "widthEst": {"type": "number"}
-
-                    }
-
-                  }
-
-                },
-
-                "returnDocOption": {"type": "boolean"},
-
-                "returnOption": {"type": "boolean"},
-
-                "returnRecipt": {"type": "boolean"},
-
-                "shipmentInterSite": {"type": "boolean"},
-
-                "smsNotification": {"type": "boolean"},
-
-                "smsTelNumber": {
-
-                  "type": "string",
-
-                  "x-nullable": true
-
-                }
-
-              }
+              "$ref": "#/definitions/CreateShipmentRequest"
 
             }
 
           }
 
         ],
-         "responses": {
+
+        "responses": {
 
           "200": {
 
-            "description": "Shipment creation response",
+            "description": "Shipment created",
+
+            "schema": {
+
+              "type": "object",
+
+              "additionalProperties": true
+
+            }
+
+          },
+
+          "201": {
+
+            "description": "Shipment created",
 
             "schema": {
 
@@ -414,7 +202,569 @@
 
     }
 
+  },"definitions": {
+
+    "TrackShipmentResponse": {
+
+      "type": "object",
+
+      "properties": {
+
+        "ShipmentID": {
+
+          "type": "string"
+
+        },
+
+        "PieceID": {
+
+          "type": "string"
+
+        },
+
+        "Events": {
+
+          "type": "array",
+
+          "items": {
+
+            "$ref": "#/definitions/TrackingEvent"
+
+          }
+
+        }
+
+      }
+
+    },  "TrackingEvent": {
+
+      "type": "object",
+
+      "properties": {
+
+        "signataire": {
+
+          "type": "string",
+
+          "x-nullable": true
+
+        },
+
+        "mesure": {
+
+          "type": "string",
+
+          "x-nullable": true
+
+        },
+
+        "raison": {
+
+          "type": "string",
+
+          "x-nullable": true
+
+        },
+
+        "evt_date": {
+
+          "type": "string",
+
+          "format": "date-time"
+
+        },
+
+        "office": {
+
+          "type": "string",
+
+          "x-nullable": true
+
+        },
+
+        "object_id": {
+
+          "type": "integer",
+
+          "format": "int32"
+
+        },
+
+        "evt_info": {
+
+          "type": "string"
+
+        }
+
+      }
+
+    },
+    "CreateShipmentRequest": {
+
+      "type": "object",
+
+      "properties": {
+
+        "adressDeliveryShipment": {
+
+          "$ref": "#/definitions/DeliveryAddress"
+
+        },
+
+        "adressShipperShipment": {
+
+          "$ref": "#/definitions/ShipperAddress"
+
+        },
+
+        "assuranceAmount": {
+
+          "type": "number",
+
+          "format": "double"
+
+        },
+
+        "cashDeliveryAmount": {
+
+          "type": "number",
+
+          "format": "double"
+
+        },
+
+        "cashOnDelivery": {
+
+          "type": "boolean"
+
+        },
+
+        "hasInsurance": {
+
+          "type": "boolean"
+
+        },
+
+        "codeService": {
+
+          "type": "string"
+
+        },
+
+        "description": {
+
+          "type": "string"
+
+        },
+
+        "destDepartment": {
+
+          "type": "string"
+
+        },
+
+        "dutyDeclaration": {
+
+          "$ref": "#/definitions/DutyDeclaration"
+
+        },
+
+        "numberPiece": {
+
+          "type": "integer",
+
+          "format": "int32"
+
+        },
+
+        "packageType": {
+
+          "type": "string"
+
+        },
+
+        "pieces": {
+
+          "type": "array",
+
+          "items": {
+
+            "$ref": "#/definitions/ShipmentPiece"
+
+          }
+
+        }, "returnDocOption": {
+
+          "type": "boolean"
+
+        },
+
+        "returnOption": {
+
+          "type": "boolean"
+
+        },
+
+        "returnRecipt": {
+
+          "type": "boolean"
+
+        },
+
+        "shipmentInterSite": {
+
+          "type": "boolean"
+
+        },
+
+        "smsNotification": {
+
+          "type": "boolean"
+
+        },
+
+        "smsTelNumber": {
+
+          "type": "string"
+
+        }
+
+      }
+
+    },"DeliveryAddress": {
+
+      "type": "object",
+
+      "properties": {
+
+        "addressLine1": {
+
+          "type": "string"
+
+        },
+
+        "companyName": {
+
+          "type": "string"
+
+        },
+
+        "city": {
+
+          "type": "string"
+
+        },
+
+        "state": {
+
+          "type": "string"
+
+        },
+
+        "postalCode": {
+
+          "type": "string"
+
+        },
+
+        "countryCode": {
+
+          "type": "string"
+
+        },
+
+        "countryName": {
+
+          "type": "string"
+
+        },
+
+        "personName": {
+
+          "type": "string"
+
+        },
+
+        "phoneNumber": {
+
+          "type": "string"
+
+        },
+
+        "departement": {
+
+          "type": "string"
+
+        }
+
+      }
+
+    },
+
+    "ShipperAddress": {
+
+      "type": "object",
+
+      "properties": {
+
+        "email": {
+
+          "type": "string"
+
+        },
+
+        "faxNumber": {
+
+          "type": "string"
+
+        },
+
+        "personName": {
+
+          "type": "string"
+
+        },
+
+        "phoneNumber": {
+
+          "type": "string"
+
+        },
+
+        "departement": {
+
+          "type": "string"
+
+        },
+
+        "gsmNumber": {
+
+          "type": "integer",
+
+          "format": "int64"
+
+        }
+
+      }
+
+    },
+
+    "DutyDeclaration": {
+
+      "type": "object",
+
+      "properties": {
+
+        "comments": {
+
+          "type": "string"
+
+        },
+
+        "currency": {
+
+          "type": "string"
+
+        },
+
+        "dutyDeclarationAnnexed": {
+
+          "type": "array",
+
+          "items": {
+
+            "$ref": "#/definitions/DutyDeclarationAnnex"
+
+          }
+
+        },
+
+        "dutyDeclarationLineDutyDeclarations": {
+
+          "type": "array",
+
+          "items": {
+
+            "$ref": "#/definitions/DutyDeclarationLine"
+
+          }
+
+        },
+
+        "handlingCode": {
+
+          "type": "string"
+
+        },
+
+        "incoterms": {
+
+          "type": "string"
+
+        },
+
+        "invoiceType": {
+
+          "type": "string"
+
+        },
+
+        "natureCode": {
+
+          "type": "string"
+
+        },
+
+        "numberInvoice": {
+
+          "type": "string"
+
+        },
+
+        "operatingRegime": {
+
+          "type": "string"
+
+        },
+
+        "paymentsTerms": {
+
+          "type": "string"
+
+        },
+
+        "refBancaire": {
+
+          "type": "string"
+
+        }
+
+      }
+
+    },
+
+    "DutyDeclarationAnnex": {
+
+      "type": "object",
+
+      "properties": {
+
+        "idDocument": {
+
+          "type": "string"
+
+        },
+
+        "nameDocument": {
+
+          "type": "string"
+
+        },
+
+        "referenceDocCode": {
+
+          "type": "string"
+
+        }
+
+      }
+
+    },
+
+    "DutyDeclarationLine": {
+
+      "type": "object",
+
+      "properties": {
+
+        "codeHS": {
+
+          "type": "string"
+
+        },
+
+        "description": {
+
+          "type": "string"
+
+        },
+
+        "descriptionHS": {
+
+          "type": "string"
+
+        },
+
+        "netWeight": {
+
+          "type": "number",
+
+          "format": "double"
+
+        },
+
+        "originCountry": {
+
+          "type": "string"
+
+        },
+
+        "quantity": {
+
+          "type": "number",
+
+          "format": "double"
+
+        }
+
+      }
+
+    },
+
+    "ShipmentPiece": {
+
+      "type": "object",
+
+      "properties": {
+
+        "depthEst": {
+
+          "type": "number",
+
+          "format": "double"
+
+        },
+
+        "heightEst": {
+
+          "type": "number",
+
+          "format": "double"
+
+        },
+
+        "weightEst": {
+
+          "type": "number",
+
+          "format": "double"
+
+        },
+
+        "widthEst": {
+
+          "type": "number",
+
+          "format": "double"
+
+        }
+
+      }
+
+    }
+
   }
 
 }
+
 
