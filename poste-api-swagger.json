@@ -12,28 +12,72 @@
   "consumes": ["application/json"],
   "produces": ["application/json"],
   "paths": {
-    "/track": {
-      "get": {
-        "operationId": "TrackShipment",
-        "summary": "Track a shipment",
-        "parameters": [
-          {
-            "name": "num",
-            "in": "query",
-            "required": true,
-            "type": "string"
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Tracking information",
-            "schema": {
-              "type": "object",
-              "additionalProperties": true
+    
+"/track": {
+  "get": {
+    "operationId": "TrackShipment",
+    "summary": "Track a shipment",
+    "parameters": [
+      {
+        "name": "num",
+        "in": "query",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "responses": {
+      "200": {
+        "description": "Tracking information",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "ShipmentID": {
+              "type": "string"
+            },
+            "PieceID": {
+              "type": "string"
+            },
+            "Events": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "signataire": {
+                    "type": "string",
+                    "x-nullable": true
+                  },
+                  "mesure": {
+                    "type": "string",
+                    "x-nullable": true
+                  },
+                  "raison": {
+                    "type": "string",
+                    "x-nullable": true
+                  },
+                  "evt_date": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "office": {
+                    "type": "string",
+                    "x-nullable": true
+                  },
+                  "object_id": {
+                    "type": "integer",
+                    "format": "int32"
+                  },
+                  "evt_info": {
+                    "type": "string"
+                  }
+                }
+              }
             }
           }
         }
       }
+    }
+  }
+}
     },
     "/bordereauPiece/{pieceId}": {
       "get": {
