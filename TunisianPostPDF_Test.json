@@ -107,6 +107,7 @@
             "type": "string"
           }
         ],
+      "responses":{
         "200": {
           "description": "PDF binary response",
           "schema": {
