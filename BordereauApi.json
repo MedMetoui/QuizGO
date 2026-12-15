@@ -52,7 +52,9 @@
 
             "schema": {
 
-              "type": "file"
+              "type": "string",
+
+              "format": "binary"
 
             }
 
