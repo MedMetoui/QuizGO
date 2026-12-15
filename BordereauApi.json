@@ -1,72 +1,37 @@
+
 {
-
   "swagger": "2.0",
-
   "info": {
-
     "title": "Poste Bordereau API",
-
     "version": "1.0.0"
-
   },
-
   "host": "myship.poste.tn",
-
   "basePath": "/brp-v4/api/ipost",
-
   "schemes": ["https"],
-
   "produces": ["application/pdf"],
-
   "paths": {
-
     "/bordereauEnvoi/{reference}": {
-
       "get": {
-
         "operationId": "GetBordereauEnvoi",
-
         "summary": "Get a bordereau PDF",
-
+        "produces": ["application/pdf"],
         "parameters": [
-
           {
-
             "name": "reference",
-
             "in": "path",
-
             "required": true,
-
             "type": "string"
-
           }
-
         ],
-
         "responses": {
-
           "200": {
-
-            "description": "PDF document",
-
+            "description": "Original PDF document",
             "schema": {
-
-              "type": "string",
-
-              "format": "binary"
-
+              "type": "file"
             }
-
           }
-
         }
-
       }
-
     }
-
   }
-
 }
-
