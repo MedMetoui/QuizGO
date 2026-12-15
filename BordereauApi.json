@@ -1,6 +1,6 @@
 {
 
-  "openapi": "3.0.1",
+  "swagger": "2.0",
 
   "info": {
 
@@ -10,15 +10,13 @@
 
   },
 
-  "servers": [
+  "host": "myship.poste.tn",
 
-    {
+  "basePath": "/brp-v4/api/ipost",
 
-      "url": "https://myship.poste.tn/brp-v4/api/ipost"
+  "schemes": ["https"],
 
-    }
-
-  ],
+  "produces": ["application/pdf"],
 
   "paths": {
 
@@ -40,11 +38,7 @@
 
             "required": true,
 
-            "schema": {
-
-              "type": "string"
-
-            }
+            "type": "string"
 
           }
 
@@ -56,19 +50,9 @@
 
             "description": "PDF document",
 
-            "content": {
+            "schema": {
 
-              "application/pdf": {
-
-                "schema": {
-
-                  "type": "string",
-
-                  "format": "binary"
-
-                }
-
-              }
+              "type": "file"
 
             }
 
